@@ -123,7 +123,10 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   .itt .v{margin:0;font-size:1.45rem}
   .two{grid-template-columns:1fr;gap:32px}
   .grid{grid-template-columns:1fr}
-  nav a:not(:last-child){display:none}
+  html{scroll-padding-top:104px}
+  header .wrap{flex-wrap:wrap;gap:0 16px;height:auto;padding-top:10px}
+  nav{width:100%;overflow-x:auto;gap:18px}
+  nav a{padding:9px 0;white-space:nowrap}
   .job{grid-template-columns:1fr;gap:6px}
 }
 @media (max-width:480px){
@@ -132,11 +135,20 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   .g-row,.g-axis{grid-template-columns:62px 1fr;gap:8px}
   .g-name{font-size:.76rem}
   section{padding:44px 0}
+  nav{gap:14px;font-size:.84rem}
+  nav a:last-child{position:absolute;top:3px;right:16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
   :root{--paper:#fff;--card:#fff;--ink:#000;--muted:#333;--line:#bbb;--teal:#0f5c5a;--clay:#0f5c5a;--tint:#eee}
-  header,.actions,.gantt,footer{display:none}
+  header,.hero .actions,.gantt,footer{display:none}
+  #contact .actions{display:block}
+  #contact .btn{display:block;padding:0;border:0;background:none;color:var(--ink);font-weight:400}
+  #contact .btn[href^="http"]::after{content:": " attr(href)}
+  .head,h2,h3,.label,.org,.when{break-after:avoid}
+  #contact{break-inside:avoid}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card{padding:12px}
   body{font-size:11pt}
   .hero{grid-template-columns:1fr 110px;padding:0 0 16px;gap:16px}
   .hero .photo{order:0;width:auto}
@@ -406,9 +418,9 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   var y0=2022, start=y0*12, end=(now.getFullYear()+1)*12, span=end-start;
   document.getElementById('yr').textContent=now.getFullYear();
   document.querySelectorAll('.g-bar').forEach(function(b){
-    var s=m(b.dataset.s), e=b.dataset.e==='now'?nowM:m(b.dataset.e);
+    var s=m(b.dataset.s), e=(b.dataset.e==='now'?nowM:m(b.dataset.e))+1; // the end month counts in full
     b.style.left=((s-start)/span*100)+'%';
-    b.style.width=(Math.max(e-s,1)/span*100)+'%';
+    b.style.width=((e-s)/span*100)+'%';
   });
   var years=span/12, t=document.querySelector('.g-ticks');
   document.querySelectorAll('.g-track').forEach(function(x){x.style.setProperty('--years',years)});
